@@ -14,40 +14,20 @@ int main(void){
     fclose(arq);
     int colunas=strlen(mapa[0]);
 
-
     int contador=0;
     for (int i=0;i<linhas-1;i++) {
-        int tamanho=0;
-        for (int j=0;j<colunas;j++) {
-            if (mapa[i][j]!='#') continue;
-            for (int k=1;i+k<linhas&&j-k>=0;k++) {
-                for (int l=0;j+l<colunas;l++) {
-                    int canto1=i+k,    canto2=j+l; 
-                    int canto3=i+l,    canto4=j-k;                              
-                    int cantobaixo=i+k+l, cantobaixo2=j+l-k;
-                    if (canto3>=0 && cantobaixo<linhas && cantobaixo2>=0 && cantobaixo2<colunas) {
-                        if (mapa[canto1][canto2] == '#' &&
-                                mapa[canto3][canto4] == '#' &&
-                                mapa[cantobaixo][cantobaixo2] == '#') {
-                            contador++;
-                        }
-
-                    }
-
-
+        for (int j=0;j<colunas-1;j++) {
+            for (int k=1;i+k<linhas&&j+k<colunas;k++) {
+                if (mapa[i][j] == '#' && 
+                mapa[i][j + k] == '#' && 
+                mapa[i + k][j] == '#' && 
+                mapa[i + k][j + k] == '#') {
+                    contador++;
                 }
             }
-
-
         }
-
     }
+    printf("%d\n",contador);
 
-    printf("%d",contador);
     return 0;
 }
-
-
-
-
-
