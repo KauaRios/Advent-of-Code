@@ -6,22 +6,25 @@
 
 int main(void){
     char mapa[MAX][MAX];
-    int linhas=0;
+    int l=0;
     FILE *arq=fopen(ARQUIVO,"r");
-    while (linhas<MAX && fscanf(arq,"%s",mapa[linhas])==1) {
-        linhas++;
+    while (l<MAX && fscanf(arq,"%s",mapa[l])==1) {
+        l++;
     }
     fclose(arq);
     int colunas=strlen(mapa[0]);
 
     int contador=0;
-    for (int i=0;i<linhas-1;i++) {
+    for (int i=0;i<l-1;i++) {
         for (int j=0;j<colunas-1;j++) {
-            for (int k=1;i+k<linhas&&j+k<colunas;k++) {
+            for (int k=1;i+k<l&&j+k<colunas;k++) {
                 if (mapa[i][j] == '#' && 
+                //direita
                 mapa[i][j + k] == '#' && 
+                //baixo
                 mapa[i + k][j] == '#' && 
-                mapa[i + k][j + k] == '#') {
+                //diagonal
+                mapa[i + k][j + k] == '#')   {
                     contador++;
                 }
             }
